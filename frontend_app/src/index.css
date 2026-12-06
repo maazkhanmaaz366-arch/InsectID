@@ -1,0 +1,629 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Master Design System — Light Mode (Organic Medical Minimalism) */
+  --color-bg-page: 250 250 248;           /* #FAFAF8 warm off-white */
+  --color-bg-card: 255 255 255;           /* #FFFFFF pure card surface */
+  --color-bg-soft: 245 240 230;           /* #F5F0E6 warm sand accent */
+  --color-border-divider: 231 229 228;    /* #E7E5E4 subtle warm divider */
+
+  --color-text-primary: 15 23 42;         /* #0F172A slate-900 */
+  --color-text-secondary: 71 85 105;      /* #475569 slate-600 */
+  --color-text-muted: 100 116 139;        /* #64748B slate-500 for readable helper text */
+
+  --color-brand-50: 236 253 245;
+  --color-brand-100: 209 250 229;
+  --color-brand-200: 167 243 208;
+  --color-brand-300: 110 231 183;
+  --color-brand-400: 52 211 153;
+  --color-brand-800: 6 95 70;
+  --color-brand-900: 6 78 59;
+  --color-brand-600: 4 120 87;            /* #047857 readable brand text and controls */
+  --color-brand-700: 6 95 70;             /* #065F46 high-contrast hover state */
+  --color-brand-500: 16 185 129;          /* #10B981 emerald-500 */
+  --color-brand-forest: 27 67 50;         /* #1B4332 deep forest brand mark */
+
+  /* Backward Compatibility Aliases */
+  --color-bg-deep: var(--color-bg-page);
+  --color-bg-surface: var(--color-bg-card);
+  --color-text-main: var(--color-text-primary);
+  --color-border-main: var(--color-border-divider);
+  --color-primary-300: 6 95 70;
+  --color-primary-400: 4 120 87;
+  --color-primary-500: 4 120 87;
+  --color-primary-600: 4 120 87;
+  --color-primary-700: 6 95 70;
+}
+
+.dark, .bg-theme-dark {
+  /* Master Design System — Dark Mode */
+  --color-bg-page: 11 17 32;              /* #0B1120 deep navy night */
+  --color-bg-card: 30 41 59;              /* #1E293B slate-800 card */
+  --color-bg-soft: 15 23 42;              /* #0F172A slate-900 surface */
+  --color-border-divider: 255 255 255;    /* Alpha 0.08 in utility classes */
+
+  --color-text-primary: 248 250 252;      /* #F8FAFC crisp white-slate */
+  --color-text-secondary: 148 163 184;    /* #94A3B8 readable slate */
+  --color-text-muted: 100 116 139;        /* #64748B subdued helper */
+
+  --color-brand-50: 6 78 59;
+  --color-brand-100: 6 95 70;
+  --color-brand-200: 4 120 87;
+  --color-brand-300: 110 231 183;
+  --color-brand-400: 52 211 153;
+  --color-brand-800: 6 95 70;
+  --color-brand-900: 6 78 59;
+  --color-brand-600: 16 185 129;          /* #10B981 bright emerald in dark mode */
+  --color-brand-700: 5 150 105;           /* #059669 */
+  --color-brand-500: 16 185 129;
+
+  /* Backward Compatibility Aliases */
+  --color-bg-deep: var(--color-bg-page);
+  --color-bg-surface: var(--color-bg-soft);
+  --color-text-main: var(--color-text-primary);
+  --color-border-main: var(--color-border-divider);
+  --color-primary-300: 110 231 183;
+  --color-primary-400: 52 211 153;
+  --color-primary-500: 16 185 129;
+  --color-primary-600: 5 150 105;
+  --color-primary-700: 4 120 87;
+}
+
+/* Accent palettes used by the live settings picker. */
+html.theme-cyan { --color-brand-50: 236 254 255; --color-brand-100: 207 250 254; --color-brand-200: 165 243 252; --color-brand-300: 103 232 249; --color-brand-400: 34 211 238; --color-brand-500: 6 182 212; --color-brand-600: 8 145 178; --color-brand-700: 14 116 144; --color-brand-800: 21 94 117; --color-brand-900: 22 78 99; --color-primary-300: 8 145 178; --color-primary-400: 14 116 144; --color-primary-500: 8 145 178; --color-primary-600: 8 145 178; --color-primary-700: 14 116 144; }
+html.theme-violet { --color-brand-50: 245 243 255; --color-brand-100: 237 233 254; --color-brand-200: 221 214 254; --color-brand-300: 196 181 253; --color-brand-400: 167 139 250; --color-brand-500: 139 92 246; --color-brand-600: 124 58 237; --color-brand-700: 109 40 217; --color-brand-800: 91 33 182; --color-brand-900: 76 29 149; --color-primary-300: 124 58 237; --color-primary-400: 109 40 217; --color-primary-500: 124 58 237; --color-primary-600: 124 58 237; --color-primary-700: 109 40 217; }
+html.theme-rose { --color-brand-50: 255 241 242; --color-brand-100: 255 228 230; --color-brand-200: 254 205 211; --color-brand-300: 253 164 175; --color-brand-400: 251 113 133; --color-brand-500: 244 63 94; --color-brand-600: 225 29 72; --color-brand-700: 190 18 60; --color-brand-800: 159 18 57; --color-brand-900: 136 19 55; --color-primary-300: 225 29 72; --color-primary-400: 190 18 60; --color-primary-500: 225 29 72; --color-primary-600: 225 29 72; --color-primary-700: 190 18 60; }
+html.theme-amber { --color-brand-50: 255 251 235; --color-brand-100: 254 243 199; --color-brand-200: 253 230 138; --color-brand-300: 252 211 77; --color-brand-400: 251 191 36; --color-brand-500: 245 158 11; --color-brand-600: 217 119 6; --color-brand-700: 180 83 9; --color-brand-800: 146 64 14; --color-brand-900: 120 53 15; --color-primary-300: 217 119 6; --color-primary-400: 180 83 9; --color-primary-500: 217 119 6; --color-primary-600: 217 119 6; --color-primary-700: 180 83 9; }
+html.theme-pink { --color-brand-50: 253 242 248; --color-brand-100: 252 231 243; --color-brand-200: 251 207 232; --color-brand-300: 249 168 212; --color-brand-400: 244 114 182; --color-brand-500: 236 72 153; --color-brand-600: 219 39 119; --color-brand-700: 190 24 93; --color-brand-800: 157 23 77; --color-brand-900: 131 24 67; --color-primary-300: 219 39 119; --color-primary-400: 190 24 93; --color-primary-500: 219 39 119; --color-primary-600: 219 39 119; --color-primary-700: 190 24 93; }
+html.theme-indigo { --color-brand-50: 238 242 255; --color-brand-100: 224 231 255; --color-brand-200: 199 210 254; --color-brand-300: 165 180 252; --color-brand-400: 129 140 248; --color-brand-500: 99 102 241; --color-brand-600: 79 70 229; --color-brand-700: 67 56 202; --color-brand-800: 55 48 163; --color-brand-900: 49 46 129; --color-primary-300: 79 70 229; --color-primary-400: 67 56 202; --color-primary-500: 79 70 229; --color-primary-600: 79 70 229; --color-primary-700: 67 56 202; }
+
+html.dark.theme-cyan, html.bg-theme-dark.theme-cyan { --color-brand-50: 22 78 99; --color-brand-100: 21 94 117; --color-brand-200: 14 116 144; --color-brand-300: 103 232 249; --color-brand-400: 34 211 238; --color-brand-500: 6 182 212; --color-brand-600: 34 211 238; --color-brand-700: 8 145 178; --color-brand-800: 21 94 117; --color-brand-900: 22 78 99; --color-primary-300: 103 232 249; --color-primary-400: 34 211 238; --color-primary-500: 6 182 212; --color-primary-600: 34 211 238; --color-primary-700: 8 145 178; }
+html.dark.theme-violet, html.bg-theme-dark.theme-violet { --color-brand-50: 76 29 149; --color-brand-100: 91 33 182; --color-brand-200: 109 40 217; --color-brand-300: 196 181 253; --color-brand-400: 167 139 250; --color-brand-500: 139 92 246; --color-brand-600: 167 139 250; --color-brand-700: 124 58 237; --color-brand-800: 91 33 182; --color-brand-900: 76 29 149; --color-primary-300: 196 181 253; --color-primary-400: 167 139 250; --color-primary-500: 139 92 246; --color-primary-600: 167 139 250; --color-primary-700: 124 58 237; }
+html.dark.theme-rose, html.bg-theme-dark.theme-rose { --color-brand-50: 136 19 55; --color-brand-100: 159 18 57; --color-brand-200: 190 18 60; --color-brand-300: 253 164 175; --color-brand-400: 251 113 133; --color-brand-500: 244 63 94; --color-brand-600: 251 113 133; --color-brand-700: 225 29 72; --color-brand-800: 159 18 57; --color-brand-900: 136 19 55; --color-primary-300: 253 164 175; --color-primary-400: 251 113 133; --color-primary-500: 244 63 94; --color-primary-600: 251 113 133; --color-primary-700: 225 29 72; }
+html.dark.theme-amber, html.bg-theme-dark.theme-amber { --color-brand-50: 120 53 15; --color-brand-100: 146 64 14; --color-brand-200: 180 83 9; --color-brand-300: 252 211 77; --color-brand-400: 251 191 36; --color-brand-500: 245 158 11; --color-brand-600: 251 191 36; --color-brand-700: 217 119 6; --color-brand-800: 146 64 14; --color-brand-900: 120 53 15; --color-primary-300: 252 211 77; --color-primary-400: 251 191 36; --color-primary-500: 245 158 11; --color-primary-600: 251 191 36; --color-primary-700: 217 119 6; }
+html.dark.theme-pink, html.bg-theme-dark.theme-pink { --color-brand-50: 131 24 67; --color-brand-100: 157 23 77; --color-brand-200: 190 24 93; --color-brand-300: 249 168 212; --color-brand-400: 244 114 182; --color-brand-500: 236 72 153; --color-brand-600: 244 114 182; --color-brand-700: 219 39 119; --color-brand-800: 157 23 77; --color-brand-900: 131 24 67; --color-primary-300: 249 168 212; --color-primary-400: 244 114 182; --color-primary-500: 236 72 153; --color-primary-600: 244 114 182; --color-primary-700: 219 39 119; }
+html.dark.theme-indigo, html.bg-theme-dark.theme-indigo { --color-brand-50: 49 46 129; --color-brand-100: 55 48 163; --color-brand-200: 67 56 202; --color-brand-300: 165 180 252; --color-brand-400: 129 140 248; --color-brand-500: 99 102 241; --color-brand-600: 129 140 248; --color-brand-700: 79 70 229; --color-brand-800: 55 48 163; --color-brand-900: 49 46 129; --color-primary-300: 165 180 252; --color-primary-400: 129 140 248; --color-primary-500: 99 102 241; --color-primary-600: 129 140 248; --color-primary-700: 79 70 229; }
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.011em;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    background-color: rgb(var(--color-bg-page));
+    color: rgb(var(--color-text-primary));
+    @apply font-ui antialiased min-h-screen overflow-x-hidden w-full;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.015em;
+  }
+}
+
+@layer components {
+  /* ═════════ CARDS (Tactile Neo-Skeuomorphic) ═════════ */
+  .dash-card {
+    background-color: rgb(var(--color-bg-card));
+    border-color: rgba(var(--color-border-divider), 0.7);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px -2px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    @apply border rounded-card transition-all duration-200 ease-out;
+  }
+  .dark .dash-card {
+    border-color: rgba(255, 255, 255, 0.09);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px -3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .dash-card:hover {
+    border-color: rgb(var(--color-brand-600) / 0.35);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 10px 24px -2px rgba(0, 0, 0, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+  }
+  .dark .dash-card:hover {
+    border-color: rgb(var(--color-brand-500) / 0.35);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), 0 12px 30px -2px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+  }
+
+  /* ═════════ SPECIMEN DOSSIER CARDS (Common Insects Catalog) ═════════ */
+  .tactile-card {
+    background-color: rgb(var(--color-bg-card));
+    border-color: rgba(var(--color-border-divider), 0.8);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 4px 14px -2px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    @apply border rounded-card transition-all duration-200 ease-out;
+  }
+  .dark .tactile-card {
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.4), 0 8px 24px -3px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  }
+  .tactile-card:hover {
+    border-color: rgb(var(--color-brand-600) / 0.4);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04), 0 12px 26px -2px rgba(0, 0, 0, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transform: translateY(-2px);
+  }
+  .dark .tactile-card:hover {
+    border-color: rgb(var(--color-brand-500) / 0.4);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5), 0 14px 32px -2px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transform: translateY(-2px);
+  }
+  .tactile-card:active {
+    transform: translateY(1px);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0 1px 2px rgba(0, 0, 0, 0.08);
+  }
+
+  /* ═════════ DIAGNOSTIC RESULT PANEL ═════════ */
+  .result-block {
+    background-color: rgb(var(--color-bg-card));
+    border: 1px solid rgba(var(--color-border-divider), 0.8);
+    box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    @apply rounded-2xl overflow-hidden transition-all duration-200;
+  }
+  .dark .result-block {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 6px 28px -3px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  }
+  .result-block-header {
+    @apply p-4 sm:p-5 border-b flex flex-wrap items-center justify-between gap-3;
+    border-color: rgba(var(--color-border-divider), 0.7);
+    background-color: rgb(var(--color-bg-soft) / 0.5);
+  }
+  .dark .result-block-header {
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+  .result-block-name {
+    @apply font-head font-extrabold text-lg sm:text-xl text-ink-primary;
+  }
+  .result-block-conf {
+    @apply text-xs text-ink-muted mt-0.5;
+  }
+  .result-block-body {
+    @apply p-4 sm:p-6 space-y-4;
+  }
+  .exec-mode-tag {
+    @apply inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold border uppercase tracking-wider;
+    background-color: rgb(var(--color-bg-soft));
+    border-color: rgba(var(--color-border-divider), 0.7);
+    color: rgb(var(--color-text-secondary));
+  }
+  .dark .exec-mode-tag {
+    border-color: rgba(255, 255, 255, 0.1);
+  }
+
+  /* ═════════ BUTTONS (Tactile Physical Affordance) ═════════ */
+  .btn-primary {
+    background-color: rgb(var(--color-brand-600));
+    color: #ffffff;
+    box-shadow: 0 2px 0 #065F46, 0 3px 6px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.28);
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button text-sm font-semibold transition-all duration-150 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+  .btn-primary:hover {
+    background-color: rgb(var(--color-brand-700));
+    box-shadow: 0 2px 0 #064E3B, 0 4px 10px rgba(4, 120, 87, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    transform: translateY(-1px);
+  }
+  .btn-primary:active {
+    transform: translateY(1.5px) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25) !important;
+  }
+  .dark .btn-primary {
+    background-color: rgb(var(--color-brand-500));
+    color: #0F172A;
+    box-shadow: 0 2px 0 #059669, 0 3px 8px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  }
+  .dark .btn-primary:hover {
+    background-color: rgb(var(--color-brand-600));
+    color: #ffffff;
+    box-shadow: 0 2px 0 #047857, 0 4px 12px rgba(16, 185, 129, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transform: translateY(-1px);
+  }
+  .dark .btn-primary:active {
+    transform: translateY(1.5px) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  .btn-outline, .btn-secondary {
+    color: rgb(var(--color-text-primary));
+    background-color: rgb(var(--color-bg-card));
+    border-color: rgba(var(--color-border-divider), 0.7);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-button text-sm font-medium border transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+  }
+  .dark .btn-outline, .dark .btn-secondary {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  }
+  .btn-outline:hover, .btn-secondary:hover {
+    background-color: rgb(var(--color-bg-soft));
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    transform: translateY(-1px);
+  }
+  .dark .btn-outline:hover, .dark .btn-secondary:hover {
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    transform: translateY(-1px);
+  }
+  .btn-outline:active, .btn-secondary:active {
+    transform: translateY(1px) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.12) !important;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2 rounded-button text-sm font-medium transition-all duration-150 active:scale-[0.98] focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2;
+    color: rgb(var(--color-text-secondary));
+  }
+  .btn-ghost:hover {
+    color: rgb(var(--color-text-primary));
+    background-color: rgb(var(--color-bg-soft));
+  }
+
+  .btn-danger {
+    background-color: #DC2626;
+    color: #ffffff;
+    box-shadow: 0 2px 0 #991B1B, 0 3px 8px rgba(220, 38, 38, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    @apply inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-button text-sm font-semibold transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2;
+  }
+  .btn-danger:hover {
+    background-color: #B91C1C;
+    box-shadow: 0 2px 0 #7F1D1D, 0 4px 12px rgba(220, 38, 38, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+    transform: translateY(-1px);
+  }
+  .btn-danger:active {
+    transform: translateY(1.5px) !important;
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+  }
+
+  /* ═════════ SIDEBAR NAVIGATION (Tactile Milled Dock) ═════════ */
+  .sidebar-link {
+    @apply flex items-center gap-3 w-full px-3.5 py-2.5 mb-1 rounded-button text-sm font-medium transition-all duration-150 cursor-pointer relative focus:outline-none focus:ring-2 focus:ring-brand-500/20;
+    color: rgb(var(--color-text-secondary));
+  }
+  .sidebar-link:hover {
+    color: rgb(var(--color-text-primary));
+    background-color: rgb(var(--color-bg-soft));
+  }
+  .sidebar-link.active {
+    @apply font-semibold;
+    color: rgb(var(--color-brand-600));
+    background-color: rgb(var(--color-brand-500) / 0.12);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04), 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+  .dark .sidebar-link.active {
+    color: rgb(var(--color-brand-400));
+    background-color: rgb(var(--color-brand-500) / 0.16);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 0 rgba(255, 255, 255, 0.05);
+  }
+
+  /* ═════════ FORM ELEMENTS (Tactile Inset Wells) ═════════ */
+  .form-input {
+    @apply w-full border rounded-input px-3.5 py-2 text-base md:text-sm outline-none transition-all duration-150;
+    background-color: rgb(var(--color-bg-card));
+    color: rgb(var(--color-text-primary));
+    border-color: rgba(var(--color-border-divider), 0.7);
+    box-shadow: inset 0 1.5px 3px rgba(0, 0, 0, 0.05);
+  }
+  .dark .form-input {
+    border-color: rgba(255, 255, 255, 0.12);
+    box-shadow: inset 0 1.5px 4px rgba(0, 0, 0, 0.45);
+  }
+  .form-input:focus {
+    border-color: rgb(var(--color-brand-600));
+    box-shadow: 0 0 0 3px rgb(var(--color-brand-500) / 0.15), inset 0 1px 2px rgba(0, 0, 0, 0.04);
+  }
+  .dark .form-input:focus {
+    border-color: rgb(var(--color-brand-400));
+    box-shadow: 0 0 0 3px rgb(var(--color-brand-500) / 0.2), inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ═════════ SECTION HEADINGS ═════════ */
+  .section-title {
+    @apply font-head font-bold text-xl;
+    color: rgb(var(--color-text-primary));
+  }
+  .section-sub {
+    @apply text-sm mt-1;
+    color: rgb(var(--color-text-muted));
+  }
+
+  /* Pill */
+  .pill {
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+    @apply inline-flex text-xs font-medium px-3 py-0.5 rounded-chip bg-emerald-500/10 border border-emerald-500/25 text-emerald-600;
+  }
+  .dark .pill {
+    @apply text-emerald-400;
+  }
+}
+
+@layer utilities {
+  .font-head { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+  .font-ui   { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+
+  .bg-grad-card {
+    background: linear-gradient(145deg, rgba(5,150,105,0.04) 0%, rgba(16,185,129,0.02) 100%);
+  }
+
+  /* Scrollbars */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+  .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: rgba(var(--color-border-divider), 0.2);
+    border-radius: 9999px;
+  }
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(var(--color-border-divider), 0.35);
+  }
+}
+
+/* Spinner */
+.spinner {
+  border-radius: 50%;
+  border: 2px solid rgba(var(--color-border-divider), 0.15);
+  border-top-color: #059669;
+  animation: spin 0.85s linear infinite;
+}
+.dark .spinner {
+  border-top-color: #10B981;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Google Translate UI Overrides */
+iframe.skiptranslate, iframe.goog-te-banner-frame { display: none !important; visibility: hidden !important; }
+html { top: 0 !important; }
+body { top: 0px !important; position: static !important; min-height: 100vh !important; }
+#goog-gt-tt, .goog-te-balloon-frame { display: none !important; }
+.goog-tooltip { display: none !important; }
+.goog-tooltip:hover { display: none !important; }
+.goog-text-highlight { background-color: transparent !important; border: none !important; box-shadow: none !important; }
+
+/* Shared user experience layer. Admin intentionally keeps its separately
+   tuned workspace styling. These rules normalize controls and surfaces across
+   the public catalog, identification, history, guide, and detail screens. */
+.user-content {
+  background-color: rgb(var(--color-bg-page));
+  background-image: radial-gradient(ellipse at 50% -18%, rgb(var(--color-brand-500) / 0.075), transparent 58%);
+  color: rgb(var(--color-text-primary));
+  text-rendering: optimizeLegibility;
+}
+.dark .user-content {
+  background-image: radial-gradient(ellipse at 50% -18%, rgb(var(--color-brand-500) / 0.11), transparent 62%);
+}
+.user-content :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+.user-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-card));
+  border-color: rgb(var(--color-border-divider) / 0.8);
+  color-scheme: light;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+.dark .user-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea) {
+  border-color: rgb(148 163 184 / 0.28);
+  color-scheme: dark;
+}
+.user-content :is(input, textarea)::placeholder {
+  color: rgb(var(--color-text-muted));
+  opacity: 0.82;
+}
+.user-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):focus-visible {
+  border-color: rgb(var(--color-brand-600));
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgb(var(--color-brand-500) / 0.18);
+}
+.dark .user-content :is(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), select, textarea):focus-visible {
+  border-color: rgb(var(--color-brand-300));
+  box-shadow: 0 0 0 3px rgb(var(--color-brand-400) / 0.2);
+}
+.user-content :is(button, a, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid rgb(var(--color-brand-600));
+  outline-offset: 3px;
+}
+.dark .user-content :is(button, a, [role="button"], [tabindex]):focus-visible {
+  outline-color: rgb(var(--color-brand-300));
+}
+.user-content .dash-card,
+.user-content .info-tile {
+  border-color: rgb(var(--color-border-divider) / 0.78);
+}
+.dark .user-content .dash-card,
+.dark .user-content .info-tile {
+  border-color: rgb(148 163 184 / 0.18);
+}
+@media (min-width: 640px) and (max-width: 1279px) {
+  .user-content .home-toolkit-grid > :nth-child(3):last-child {
+    grid-column: 1 / -1;
+    width: calc(50% - 0.625rem);
+    justify-self: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .user-content *,
+  .user-content *::before,
+  .user-content *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Give the admin workspace enough separation between its page, panels, and
+   nested detail cards in light mode. These scoped tokens leave the rest of the
+   application and the dark admin palette unchanged. */
+html:not(.dark):not(.bg-theme-dark) .admin-root {
+  --color-bg-page: 243 247 245;
+  --color-bg-card: 255 255 255;
+  --color-bg-soft: 237 244 240;
+  --color-border-divider: 202 215 207;
+  --color-text-primary: 15 23 42;
+  --color-text-secondary: 55 70 62;
+  --color-text-muted: 82 98 89;
+}
+html:not(.dark):not(.bg-theme-dark) .admin-root .dash-card {
+  border-color: rgba(202, 215, 207, 0.82);
+  box-shadow: 0 5px 16px rgba(15, 23, 42, 0.055);
+}
+html:not(.dark):not(.bg-theme-dark) .admin-root .dash-card:hover {
+  border-color: rgb(var(--color-brand-600) / 0.34);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.085);
+}
+
+/* Admin forms use shared theme colors so `text-white` utility classes in older
+   forms cannot make entered values disappear in light mode. */
+.admin-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin-form select,
+.admin-form textarea {
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-card));
+  border-color: rgba(var(--color-border-divider), 0.28);
+  color-scheme: light;
+}
+.admin-form .admin-reference-menu {
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-card));
+  border-color: rgba(var(--color-border-divider), 0.28);
+  color-scheme: light;
+}
+.admin-form .admin-reference-option {
+  color: rgb(var(--color-text-primary));
+}
+.admin-form .admin-reference-option:hover {
+  background-color: rgb(var(--color-bg-soft));
+}
+.admin-form .admin-reference-option.is-selected {
+  color: rgb(var(--color-brand-700));
+  background-color: rgb(var(--color-brand-500) / 0.14);
+}
+.dark .admin-form input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark .admin-form select,
+.dark .admin-form textarea {
+  color-scheme: dark;
+}
+.dark .admin-form .admin-reference-menu {
+  color-scheme: dark;
+}
+.dark .admin-form .admin-reference-option.is-selected {
+  color: rgb(var(--color-primary-300));
+  background-color: rgb(var(--color-brand-500) / 0.2);
+}
+.admin-form input::placeholder,
+.admin-form textarea::placeholder {
+  color: rgb(var(--color-text-muted));
+  opacity: 1;
+}
+.admin-form input:focus,
+.admin-form select:focus,
+.admin-form textarea:focus {
+  border-color: rgb(var(--color-brand-600));
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgba(var(--color-brand-500), 0.18);
+}
+
+/* Cover admin list search fields as well as edit forms. Legacy `text-white`
+   utility classes otherwise make entered text disappear on white surfaces. */
+.admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin-root select,
+.admin-root textarea {
+  color: rgb(var(--color-text-primary));
+  background-color: rgb(var(--color-bg-card));
+  border-color: rgba(var(--color-border-divider), 0.5);
+  border-radius: 0.75rem;
+  color-scheme: light;
+}
+.dark .admin-root input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.dark .admin-root select,
+.dark .admin-root textarea {
+  color-scheme: dark;
+}
+.admin-root input::placeholder,
+.admin-root textarea::placeholder {
+  color: rgb(var(--color-text-muted));
+  opacity: 1;
+}
+.admin-root .admin-field-label {
+  display: block;
+  color: rgb(var(--color-text-secondary));
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.admin-root .admin-form {
+  color: rgb(var(--color-text-primary));
+}
+.admin-root .admin-form h4 {
+  color: rgb(var(--color-text-primary));
+  font-size: 0.875rem;
+  letter-spacing: 0.01em;
+  border-color: rgba(var(--color-border-divider), 0.8);
+  padding-bottom: 0.65rem;
+}
+.admin-root .admin-form label {
+  color: rgb(var(--color-text-secondary));
+  line-height: 1.5;
+}
+.admin-root button:focus-visible,
+.admin-root a:focus-visible,
+.admin-root [tabindex]:focus-visible {
+  outline: 2px solid rgb(var(--color-brand-600));
+  outline-offset: 2px;
+}
+.admin-root [aria-current="page"] {
+  box-shadow: inset 0 0 0 1px rgb(var(--color-brand-600) / 0.2), 0 2px 8px rgb(var(--color-brand-600) / 0.12);
+}
+.admin-root input:focus,
+.admin-root select:focus,
+.admin-root textarea:focus {
+  border-color: rgb(var(--color-brand-600));
+  outline: 2px solid transparent;
+  box-shadow: 0 0 0 3px rgb(var(--color-brand-500) / 0.18);
+}
+.admin-root [class~="hover:bg-white/[0.02]"]:hover {
+  background-color: rgb(var(--color-bg-soft));
+}
+
+/* ───────────────────────────────────────────────────────────
+   MODERN TACTILE / FLAT 2.0 DESIGN SYSTEM (Mobile Responsive)
+   Clean Bento Cards + Subtle Elevation + Realistic Micro-Touches
+   ─────────────────────────────────────────────────────────── */
+.tactile-card {
+  border: 1px solid rgba(var(--color-border-divider), 0.7);
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.035), 0 1px 2px rgba(0, 0, 0, 0.02);
+  transition: transform 0.18s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.18s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.18s ease;
+}
+.dark .tactile-card {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.03);
+}
+.tactile-card:active {
+  transform: scale(0.985);
+}
+
+/* Camera Shutter Tactile Button */
+.tactile-shutter-outer {
+  border: 3.5px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5), inset 0 1px 2px rgba(255, 255, 255, 0.4);
+  background: rgba(15, 23, 42, 0.4);
+  backdrop-filter: blur(8px);
+  transition: transform 0.14s ease-out;
+}
+.tactile-shutter-outer:active {
+  transform: scale(0.92);
+}
+.tactile-shutter-inner {
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.12s ease-out;
+}
+.tactile-shutter-outer:active .tactile-shutter-inner {
+  transform: scale(0.92);
+}
+
+
+

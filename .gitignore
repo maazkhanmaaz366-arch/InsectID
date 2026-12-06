@@ -1,0 +1,62 @@
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+
+# Python environments and caches
+venv/
+.venv/
+**/venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+**/.pytest_cache/
+.mypy_cache/
+**/.mypy_cache/
+.ultralytics/
+
+# Frontend dependencies and build output
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+coverage/
+
+# User uploads and generated runtime data
+uploads/
+**/uploads/
+*.log
+*.sqlite
+*.sqlite3
+*.db
+
+# Large machine-learning weights, vector DBs, and image datasets (stored on Google Drive)
+*.pt
+*.pth
+*.safetensors
+*.onnx
+*.ckpt
+*.bin
+backend_app/api/ml_model/qdrant_db/
+backend_app/api/ml_model/bioclip_reference_images/
+backend_app/api/ml_model/curated_bioclip_qdrant_dataset/
+backend_app/api/ml_model/outputs/
+
+# Academic thesis artifacts & binary documents (excluded from code repository)
+diagrams/
+docs/*.docx
+*.docx
+*.pdf
+
+# Local editor and operating-system files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.DS_Store
+Thumbs.db
+cloudflared.exe

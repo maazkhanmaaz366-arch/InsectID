@@ -1,0 +1,25 @@
+{
+  "name": "InsectID — Field Identification & Safety Guide",
+  "short_name": "InsectID",
+  "description": "AI-powered insect photo and live camera identification with regional risk guidance, first-aid toolkits, and emergency call shortcuts.",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAFAF8",
+  "theme_color": "#059669",
+  "categories": ["medical", "education", "utilities"],
+  "icons": [
+    {
+      "src": "/assets/app_logo.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
